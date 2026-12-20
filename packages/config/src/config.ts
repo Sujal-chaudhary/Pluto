@@ -1,5 +1,5 @@
 import { z } from "zod";
-import  {PlutoError} from "@pluto/shared";
+import { PlutoError } from "@pluto/shared";
 // 1. Define the runtime validation rules (matches .env.example)
 export const envConfigSchema = z.object({
   LLM_PROVIDER: z.enum(["openai"]).default("openai"),
@@ -11,9 +11,7 @@ export const envConfigSchema = z.object({
   AGENT_APPROVAL_MODE: z
     .enum(["confirm-all", "confirm-risky", "auto-approve-readonly"])
     .default("confirm-risky"),
-  AGENT_LOG_LEVEL: z
-    .enum(["debug", "info", "warn", "error", "fatal", "silent"])
-    .default("info")
+  AGENT_LOG_LEVEL: z.enum(["debug", "info", "warn", "error", "fatal", "silent"]).default("info")
 });
 
 // 2. Automatically generate the TypeScript type from the Zod schema!
@@ -36,9 +34,7 @@ export interface PlutoConfig {
 }
 
 // 4. Parse & validate env variables (accepts a custom `env` object for easy testing)
-export function loadConfig(
-  env: Record<string, string | undefined> = process.env
-): PlutoConfig {
+export function loadConfig(env: Record<string, string | undefined> = process.env): PlutoConfig {
   const result = envConfigSchema.safeParse(env);
 
   if (!result.success) {
@@ -72,45 +68,6 @@ export function loadConfig(
   };
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* NOTES:-
 1. Chaining Rules in z.object({ ... })
 
@@ -141,4 +98,3 @@ schema.safeParse(env) — Never throws! Instead it returns one of two neat objec
 We use safeParse so we can turn Zod's issues into our own clean PlutoError (code: "CONFIG_INVALID", retryable: false) without leaking raw secret values.
 
 */
-

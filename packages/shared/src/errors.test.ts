@@ -18,7 +18,7 @@ describe("PlutoError", () => {
     expect(err.cause).toBeUndefined();
   });
 
-// Test 2: Passing all optional fields (retryable, details, cause)
+  // Test 2: Passing all optional fields (retryable, details, cause)
   it("preserves retryable, details, and cause when provided", () => {
     const rootCause = new Error("HTTP 429");
     const err = new PlutoError("Rate limited by provider", {

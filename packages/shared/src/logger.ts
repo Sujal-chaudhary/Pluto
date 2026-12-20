@@ -6,37 +6,37 @@ export type LogLevel = "debug" | "info" | "warn" | "error" | "fatal" | "silent";
 
 // 2. Fields whose values will automatically be replaced with "[REDACTED]"
 export const REDACTED_PATHS: readonly string[] = [
-    "apiKey",
-    "*.apiKey", // for (config.apiKey)
-    "LLM_API_KEY",
-    "*.LLM_API_KEY",
-    "token",
-    "*.token",
-    "authorization",
-    "*.authorization",
-    "password",
-    "*.password",
-    "secret",
-    "*.secret"
+  "apiKey",
+  "*.apiKey", // for (config.apiKey)
+  "LLM_API_KEY",
+  "*.LLM_API_KEY",
+  "token",
+  "*.token",
+  "authorization",
+  "*.authorization",
+  "password",
+  "*.password",
+  "secret",
+  "*.secret"
 ];
 
 // 3. Helper function to create a configured Pluto logger
 export function createLogger(
-    options: { level?: LogLevel; stream?: DestinationStream } = {}
+  options: { level?: LogLevel; stream?: DestinationStream } = {}
 ): Logger {
-    const pinoOptions: pino.LoggerOptions = {
-        level: options.level ?? "info",
-        redact: {
-            paths: [...REDACTED_PATHS],
-            censor: "[REDACTED]"
-        }
-    };
-
-    if (options.stream !== undefined) {
-        return pino(pinoOptions, options.stream);
+  const pinoOptions: pino.LoggerOptions = {
+    level: options.level ?? "info",
+    redact: {
+      paths: [...REDACTED_PATHS],
+      censor: "[REDACTED]"
     }
+  };
 
-    return pino(pinoOptions);
+  if (options.stream !== undefined) {
+    return pino(pinoOptions, options.stream);
+  }
+
+  return pino(pinoOptions);
 }
 
 /* 
