@@ -14,13 +14,14 @@
 
 ## Primary Threats & Mitigations
 
-| Threat                             | Status                   | Mitigation Strategy                                                                                        |
-| :--------------------------------- | :----------------------- | :--------------------------------------------------------------------------------------------------------- |
-| Accidental root monorepo publish   | **Implemented (0.1)**    | `"private": true` enforced on root `package.json` and internal packages.                                   |
-| Secret commits to Git              | **Implemented (0.1)**    | `.gitignore` excludes `.env`, `.env.*` (except `.env.example`), and `.pluto/`.                             |
-| API key leakage in logs/events     | **Planned (0.2)**        | Automatic secret-field redaction in structured logger and event sinks.                                     |
-| Unsafe/missing startup config      | **Planned (0.3)**        | Fail-fast Zod startup validation with bounded step/time/output limits.                                     |
-| Path traversal & symlink escape    | **Planned (Phase 1)**    | Canonical `realpath` resolution and strict workspace-prefix containment checks.                            |
-| Secret exposure to LLM context     | **Planned (Phase 1)**    | Default deny-list for `.env`, keyfiles, credentials, `.gitignore`, and `.agentignore`.                     |
-| Shell command injection            | **Planned (Phase 3)**    | `shell: false` execution (`execFile`/`spawn` argv array), command allowlist, timeouts, and approval gates. |
-| License / repo visibility mismatch | **Open (Lead Engineer)** | `LICENSE` currently MIT per temporary hold; reconcile with proprietary spec before external release.       |
+| Threat                             | Status                   | Mitigation Strategy                                                                                                                                                             |
+| :--------------------------------- | :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Accidental root monorepo publish   | **Implemented (0.1)**    | `"private": true` enforced on root `package.json` and internal packages.                                                                                                        |
+| Secret commits to Git              | **Implemented (0.1)**    | `.gitignore` excludes `.env`, `.env.*` (except `.env.example`), and `.pluto/`.                                                                                                  |
+| API key leakage in logs/events     | **Implemented (0.2)**    | Automatic secret-field redaction in `@pluto/shared` `pino` logger (`[REDACTED]` for top-level & nested secret keys); raw string interpolation remains disallowed by convention. |
+| Unsafe/missing startup config      | **Implemented (0.3)**    | Fail-fast Zod startup validation (`@pluto/config`) with bounded step/time/output limits; errors never include raw `LLM_API_KEY` values.                                         |
+| Over-privileged CI workflow        | **Implemented (0.4)**    | `.github/workflows/ci.yml` locks `GITHUB_TOKEN` to `permissions: contents: read`.                                                                                               |
+| Path traversal & symlink escape    | **Planned (Phase 1)**    | Canonical `realpath` resolution and strict workspace-prefix containment checks.                                                                                                 |
+| Secret exposure to LLM context     | **Planned (Phase 1)**    | Default deny-list for `.env`, keyfiles, credentials, `.gitignore`, and `.agentignore`.                                                                                          |
+| Shell command injection            | **Planned (Phase 3)**    | `shell: false` execution (`execFile`/`spawn` argv array), command allowlist, timeouts, and approval gates.                                                                      |
+| License / repo visibility mismatch | **Open (Lead Engineer)** | `LICENSE` currently MIT per temporary hold; reconcile with proprietary spec before external release.                                                                            |

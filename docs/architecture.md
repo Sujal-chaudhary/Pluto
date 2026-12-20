@@ -10,14 +10,17 @@ Keep the **Shared Agent Core** completely separate from **Runtime Adapters** and
   - _Test Runtime:_ Deterministic fake workspace, mocked `LLMProvider`, and policy/budget assertions.
   - _Cloud Runtime (Later):_ Control-plane API, PostgreSQL task store, BullMQ/Redis queue, isolated Docker worker containers, SSE event stream, React dashboard.
 
-## Current Workspace Layout (Milestone 0.1)
+## Current Workspace Layout (Phase 0 Complete)
 
 ```text
 Pluto/
+├── .github/workflows/
+│   └── ci.yml              # GitHub Actions CI (format:check, lint, typecheck, test)
 ├── docs/
 │   └── decisions/          # Architecture Decision Records (ADRs)
 ├── packages/
-│   └── shared/             # @pluto/shared — shared metadata now; errors & logger in Milestone 0.2
+│   ├── shared/             # @pluto/shared — PlutoError, isPlutoError, pino redacting logger
+│   └── config/             # @pluto/config — Zod-validated env config loader
 ├── eslint.config.mjs       # Strict TypeScript flat ESLint config
 ├── package.json            # Private monorepo root scripts & dev toolchain (pnpm)
 ├── pnpm-workspace.yaml     # Workspace package globs (apps/*, packages/*)
@@ -26,4 +29,4 @@ Pluto/
 └── vitest.config.ts        # Workspace unit/integration test configuration
 ```
 
-_Note: Additional packages (`@pluto/config`, `@pluto/agent-core`, `@pluto/workspace`, `@pluto/llm`, `apps/cli`, etc.) will be created incrementally as their milestones begin. Turborepo is deferred until multiple packages benefit from task caching (see ADR 0001)._
+_Note: Next packages (`@pluto/workspace`, `@pluto/llm`, `apps/cli`, `@pluto/agent-core`, etc.) will be created incrementally in Phases 1–4. Turborepo is deferred until multiple packages benefit from task caching (see ADR 0001)._
