@@ -1,0 +1,10 @@
+# Pluto — Bug & Hazard Log
+
+## 2026-12-16 — Phase 0 Audit Hazards Resolved in Milestone 0.1
+
+| ID        | Category                 | Description                                                                                               | Root Cause                                                                              | Resolution                                                                               |
+| :-------- | :----------------------- | :-------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
+| `HAZ-001` | Runtime / Types          | `@types/node@^26.6.11` installed on Node `v22.19.0` runtime, allowing unguarded use of Node 24–26 APIs.   | Unpinned initial `npm install -D @types/node`.                                          | Pinned `@types/node` to `^22.0.0` and added `"engines": { "node": ">=22.0.0" }`.         |
+| `HAZ-002` | Supply Chain / Packaging | Root `package.json` lacked `"private": true`, risking accidental `publish` of proprietary workspace root. | Bare initial `package.json`.                                                            | Added `"private": true` to root and `@pluto/shared` manifests.                           |
+| `HAZ-003` | Package Manager          | npm `package-lock.json` conflicted with target `pnpm` workspace architecture.                             | Initial packages installed via `npm`.                                                   | Removed `package-lock.json` and standardized on `pnpm@10.18.0` + `pnpm-workspace.yaml`.  |
+| `HAZ-004` | Linter / Compiler        | `pnpm lint` failed with `Error: typescript-eslint does not support TS 7.0.`                               | `typescript@7.0.2` (Go port) removed JS AST API required by `typescript-eslint@8.76.0`. | Pinned `typescript` to `^6.0.3` for unified `tsc` + `typescript-eslint` compiler parity. |
