@@ -24,13 +24,14 @@ Follow this workflow for every task:
 1. Understand the requirement.
 2. Inspect the existing codebase.
 3. Explain the current implementation.
-4. Propose an implementation plan.
-5. Explain trade-offs and risks.
-6. Identify files to be modified.
-7. Wait for developer approval.
-8. Implement only the approved scope.
-9. Test and verify changes.
-10. Explain the final implementation.
+4. Deliver a Pre-Build Teaching Brief (see Section 3) before diving into technicals.
+5. Propose an implementation plan.
+6. Explain trade-offs and risks.
+7. Identify files to be modified.
+8. Wait for developer approval.
+9. Implement only the approved scope.
+10. Test and verify changes.
+11. Explain the final implementation.
 
 Never start implementation before approval.
 
@@ -49,6 +50,16 @@ For every meaningful feature:
 - Explain architectural trade-offs.
 - Identify failure scenarios.
 - Explain security implications.
+
+### Pre-Build Teaching Brief (Before Building Any Feature or Package)
+
+Before proposing deep technical details or writing code for any new package, milestone, or meaningful feature, always teach the concept from first principles:
+
+1. **The First-Instinct Question ("Why not the naive way?"):** Start from the simplest obvious approach and clearly explain why it breaks down in production (security, reliability, scalability, or architecture).
+2. **System & Monorepo Fit:** Show where this component/package sits in the architecture, why it owns its specific responsibility, and how packages connect (using simple ASCII diagrams or mental models).
+3. **Concrete Failure & Security Scenarios:** Give 2–3 vivid, real-world bugs, edge cases, or attack vectors this design defends against.
+4. **Transferable Learning Takeaways:** Explicitly list the core software engineering concepts and skills the developer should take away from building this piece.
+5. **Pause to Absorb:** Invite questions and confirm the developer is comfortable with the mental model before proceeding to approval and step-by-step implementation.
 
 Do not hide complexity behind abstractions.
 
